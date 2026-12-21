@@ -8,13 +8,21 @@ function codegen_tag(
   CodegenFile $file,
   TagDefinition $def,
   string $tag_name,
+  ?string $namespace = null,
 )[defaults]: void {
+  // A leading colon makes the XHP class name absolute, even in a namespace.
+  $declaration = 'xhp class '.$tag_name;
+  if ($tag_name === 'object') {
+    $prefix = $namespace is null ? '' : Str\replace($namespace, '\\', ':').':';
+    $declaration = 'class :'.$prefix.$tag_name;
+  }
+
   $file->append(
     Str\format(
-      "/**\n * @see %s\n%s */\nfinal xhp class %s extends %s",
+      "/**\n * @see %s\n%s */\nfinal %s extends %s",
       escape_doc_block_text($def['see']),
       wrap_doc_block(Shapes::idx($def, 'help')),
-      $tag_name,
+      $declaration,
       $def['base_class'],
     ),
   );
