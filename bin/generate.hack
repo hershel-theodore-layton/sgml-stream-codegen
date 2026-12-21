@@ -145,7 +145,7 @@ async function generate_async()[defaults]: Awaitable<void> {
     );
     $codegen_file->newline();
 
-    codegen_tag($codegen_file, $tag, $name);
+    codegen_tag($codegen_file, $tag, $name, $namespace);
     return $codegen_file;
   });
 
