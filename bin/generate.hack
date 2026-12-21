@@ -130,15 +130,9 @@ async function generate_async()[defaults]: Awaitable<void> {
 
     $codegen_file = $new_file($path.$name.'.hack');
 
-    if ($namespace is nonnull) {
-      // Facts prefixes absolute XHP names with the file namespace.
-      if ($name === 'object') {
-        $codegen_file->append(
-          'use type '.$namespace.'\\'.$tag['base_class'].';',
-        );
-      } else {
-        $codegen_file->append('namespace '.$namespace.';');
-      }
+    // Facts prefixes absolute XHP names with the file namespace.
+    if ($namespace is nonnull && $name !== 'object') {
+      $codegen_file->append('namespace '.$namespace.';');
     }
 
     $codegen_file->append(
@@ -146,6 +140,10 @@ async function generate_async()[defaults]: Awaitable<void> {
         ? 'use namespace HTL\\{SGMLStream, SGMLStreamInterfaces};'
         : 'use namespace HTL\\SGMLStream;',
     );
+
+    if ($namespace is nonnull && $name === 'object') {
+      $codegen_file->append('use type '.$namespace.'\\'.$tag['base_class'].';');
+    }
 
     $codegen_file->append(
       "use type HTL\\Pragma\\Pragmas;\n\n<<file: Pragmas(vec['PhaLinters', 'digest:'])>>",
