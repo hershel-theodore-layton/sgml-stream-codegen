@@ -1,27 +1,16 @@
 /** sgml-stream-codegen is MIT licensed, see /LICENSE. */
 namespace HTL\SGMLStreamCodegen;
 
-use namespace HH;
 use namespace HH\Lib\Str;
 use namespace HTL\{HackCompiler, TypeVisitor};
-use type HTL\Pragma\Pragmas;
 use type RuntimeException;
 use function HTL\StaticTypeAssertionCodegen\{
   emit_body_for_assertion_function,
   from_type,
 };
 
-<<file: Pragmas(vec['PhaLinters', 'fixme:autoload_your_code'])>>
-
 <<__EntryPoint>>
 async function generate_type_asserters_async()[defaults]: Awaitable<void> {
-  $autoloader = __DIR__.'/../vendor/autoload.hack';
-  if (HH\could_include($autoloader)) {
-    require_once $autoloader;
-    // Abuse the poor typing of array_reduce to invoke a dynamic callable without hh_client noticing
-    \array_reduce(vec[null], HH\dynamic_fun('Facebook\AutoloadMap\initialize'));
-  }
-
   await write_file_async<dict<string, AttributeDefinition>>(
     'cast_to_attr_defs',
   );
