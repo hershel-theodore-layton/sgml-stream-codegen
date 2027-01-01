@@ -3,7 +3,6 @@ namespace HTL\SGMLStreamCodegen;
 
 use namespace HH;
 use namespace HH\Lib\{C, IO, Str, Vec};
-use type HTL\Pragma\Pragmas;
 use function file_get_contents,
   is_dir,
   is_readable,
@@ -13,8 +12,6 @@ use function file_get_contents,
   preg_match,
   realpath;
 use const JSON_FB_HACK_ARRAYS;
-
-<<file: Pragmas(vec['PhaLinters', 'fixme:autoload_your_code'])>>
 
 const int TAGS_DEFINITION_FILE = 1;
 const int GLOBAL_ATTRIBUTES_DEFINITION_FILE = 2;
@@ -26,13 +23,6 @@ const int ADDITIONAL_GLOBAL_ATTRIBUTES_FILE = 7;
 
 <<__EntryPoint>>
 async function generate_async()[defaults]: Awaitable<void> {
-  $autoloader = __DIR__.'/../vendor/autoload.hack';
-  if (HH\could_include($autoloader)) {
-    require_once $autoloader;
-    // Abuse the poor typing of array_reduce to invoke a dynamic callable without hh_client noticing
-    \array_reduce(vec[null], HH\dynamic_fun('Facebook\AutoloadMap\initialize'));
-  }
-
   $argv = HH\global_get('argv') |> cast_to_vec_of_string($$);
 
   if (C\count($argv) < 6 || C\count($argv) > 8) {
